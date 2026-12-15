@@ -2,21 +2,21 @@ services:
   ctfd:
     build: .
     restart: always
-    ports:
-      - "8000:8000"
+    expose:
+      - "8000"
     environment:
       - UPLOAD_FOLDER=/var/uploads
-      - DATABASE_URL=mysql+pymysql://ctfd:ctfd@db/ctfd
+      - DATABASE_URL=mysql+pymysql://ctfd:${DB_PASSWORD:?set DB_PASSWORD}@db/ctfd
       - REDIS_URL=redis://cache:6379
+      - SECRET_KEY=${SECRET_KEY:?set SECRET_KEY}
       - WORKERS=1
       - LOG_FOLDER=/var/log/CTFd
       - ACCESS_LOG=-
       - ERROR_LOG=-
       - REVERSE_PROXY=true
     volumes:
-      - .data/CTFd/logs:/var/log/CTFd
-      - .data/CTFd/uploads:/var/uploads
-      - .:/opt/CTFd:ro
+      - ctfd_logs:/var/log/CTFd
+      - ctfd_uploads:/var/uploads
     depends_on:
       permissions:
         condition: service_completed_successfully
@@ -25,53 +25,47 @@ services:
       cache:
         condition: service_started
     networks:
-        default:
-        internal:
+      default:
+      internal:
 
-  # TODO: CTFd 4.0 Migrate to named volumes. Users will likely need to manually migrate existing files
   permissions:
     image: alpine:3.23
     user: root
     volumes:
-      - .data/CTFd/logs:/var/log/CTFd
-      - .data/CTFd/uploads:/var/uploads
+      - ctfd_logs:/var/log/CTFd
+      - ctfd_uploads:/var/uploads
     command: chown -R 1001:1001 /var/uploads /var/log/CTFd
-
-  nginx:
-    image: nginx:stable
-    restart: always
-    volumes:
-      - ./conf/nginx/http.conf:/etc/nginx/nginx.conf
-    ports:
-      - 80:80
-    depends_on:
-      - ctfd
 
   db:
     image: mariadb:10.11
     restart: always
     environment:
-      - MARIADB_ROOT_PASSWORD=ctfd
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD}
       - MARIADB_USER=ctfd
-      - MARIADB_PASSWORD=ctfd
+      - MARIADB_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD}
       - MARIADB_DATABASE=ctfd
       - MARIADB_AUTO_UPGRADE=1
     volumes:
-      - .data/mysql:/var/lib/mysql
+      - ctfd_db:/var/lib/mysql
     networks:
-        internal:
-    # This command is required to set important mariadb defaults
+      internal:
     command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=0]
 
   cache:
     image: redis:4
     restart: always
     volumes:
-    - .data/redis:/data
+      - ctfd_redis:/data
     networks:
-        internal:
+      internal:
+
+volumes:
+  ctfd_logs:
+  ctfd_uploads:
+  ctfd_db:
+  ctfd_redis:
 
 networks:
-    default:
-    internal:
-        internal: true
+  default:
+  internal:
+    internal: true
