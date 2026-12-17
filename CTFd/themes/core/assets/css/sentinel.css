@@ -2013,3 +2013,282 @@ body.sentinel-theme::after {
     animation: none !important;
   }
 }
+
+
+/* ========================================================================
+   V5 FIXES: modal stacking, readable challenge layout, and clean footer
+   ======================================================================== */
+
+/* Keep the main element out of its own stacking context. Bootstrap places
+   the modal backdrop at z-index 1050 and the modal at 1055; a main stacking
+   context at z-index 1 would trap the modal underneath the backdrop. */
+.sentinel-theme main {
+  position: relative;
+  z-index: auto;
+}
+
+.sentinel-theme .sentinel-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep the fixed navigation above normal page content but below modals. */
+.sentinel-theme .sentinel-nav {
+  position: fixed;
+  z-index: 1030;
+}
+
+.sentinel-theme .modal-backdrop {
+  z-index: 1050;
+}
+
+.sentinel-theme #challenge-window.modal {
+  z-index: 1060;
+  padding: 0.75rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sentinel-theme #challenge-window .modal-dialog {
+  display: flex;
+  width: min(94vw, 1040px);
+  max-width: 1040px;
+  min-height: calc(100% - 1.5rem);
+  align-items: center;
+  margin: 0.75rem auto;
+  pointer-events: none;
+}
+
+.sentinel-theme #challenge-window .modal-content {
+  width: 100%;
+  max-height: calc(100dvh - 1.5rem);
+  overflow: hidden;
+  color: #f5f7fb;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(242, 45, 61, 0.13), transparent 42%),
+    radial-gradient(ellipse at 100% 100%, rgba(46, 126, 205, 0.09), transparent 40%),
+    linear-gradient(145deg, #11141c 0%, #090b11 72%);
+  border: 1px solid rgba(255, 77, 91, 0.48);
+  border-top: 2px solid rgba(255, 76, 91, 0.88);
+  border-radius: 8px;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.76), 0 0 34px rgba(242, 45, 61, 0.14), inset 0 1px rgba(255, 255, 255, 0.035);
+  pointer-events: auto;
+}
+
+.sentinel-theme #challenge-window .modal-body {
+  max-height: calc(100dvh - 2rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 3vw, 2.6rem) !important;
+  scrollbar-color: rgba(242, 45, 61, 0.55) rgba(255, 255, 255, 0.045);
+  scrollbar-width: thin;
+}
+
+.sentinel-theme #challenge-window .modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sentinel-theme #challenge-window .modal-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--sp-red), #7d2636);
+  border: 2px solid #0b0d13;
+  border-radius: 8px;
+}
+
+.sentinel-theme #challenge-window .modal-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.sentinel-theme #challenge-window .sentinel-modal-topline {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(11, 13, 19, 0.98), rgba(11, 13, 19, 0.88));
+  backdrop-filter: blur(12px);
+}
+
+.sentinel-theme #challenge-window .challenge-name {
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.sentinel-theme #challenge-window .challenge-value {
+  margin: 0.4rem 0 0.85rem;
+  color: #ff7b86;
+  font-family: var(--sp-font-display);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  text-shadow: 0 0 18px rgba(242, 45, 61, 0.2);
+}
+
+.sentinel-theme #challenge-window .challenge-desc {
+  display: block;
+  margin-top: 1.25rem;
+  color: #d4dae5;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.sentinel-theme #challenge-window .challenge-desc img,
+.sentinel-theme #challenge-window .challenge-desc table,
+.sentinel-theme #challenge-window .challenge-desc pre {
+  max-width: 100%;
+}
+
+.sentinel-theme #challenge-window .challenge-desc pre {
+  overflow-x: auto;
+  padding: 1rem;
+  color: #e8edf7;
+  background: #06080d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+.sentinel-theme #challenge-window .form-control,
+.sentinel-theme #challenge-window .btn {
+  min-height: 46px;
+}
+
+.sentinel-theme #challenge-window .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Use the available viewport instead of Bootstrap's narrower default
+   container, and tighten the oversized gap above the first category. */
+.sentinel-theme .sentinel-page-hero > .container,
+.sentinel-theme .sentinel-content-container {
+  width: min(95vw, 1560px);
+  max-width: 1560px;
+}
+
+.sentinel-content-container {
+  padding-top: 1.35rem;
+  padding-bottom: 3.5rem;
+}
+
+.sentinel-content-container [x-show="loaded"] > div.pt-5 {
+  padding-top: 1.65rem !important;
+}
+
+.sentinel-content-container .challenges-row.row {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-items: stretch;
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  margin: 0;
+}
+
+.sentinel-content-container .challenges-row.row > [class*="col-"] {
+  width: min(100%, 430px);
+  max-width: 430px;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0;
+}
+
+.sentinel-theme .challenge-button {
+  width: 100%;
+  min-height: 184px;
+  padding: 1.2rem 1.3rem;
+  isolation: isolate;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sentinel-theme .challenge-button::before,
+.sentinel-theme .challenge-button::after {
+  pointer-events: none;
+}
+
+.sentinel-theme .challenge-button .challenge-inner {
+  min-height: 142px;
+}
+
+.sentinel-theme .challenge-button:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.sentinel-theme .category-header {
+  margin-bottom: 1.1rem !important;
+}
+
+/* The host/organizer/infrastructure credits are shown once in the homepage
+   hero. The footer is intentionally reduced to a single event identity line. */
+.sentinel-footer-inner {
+  display: flex;
+  width: min(95vw, 1560px);
+  max-width: 1560px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.sentinel-footer-credits,
+.sentinel-footer-marks {
+  display: none !important;
+}
+
+.sentinel-footer-brand {
+  gap: 0;
+}
+
+.sentinel-footer-powered {
+  grid-column: auto;
+  padding-top: 0;
+  border-top: 0;
+  text-align: right;
+}
+
+@media (max-width: 767.98px) {
+  .sentinel-theme #challenge-window.modal {
+    padding: 0.35rem;
+  }
+
+  .sentinel-theme #challenge-window .modal-dialog {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100% - 0.7rem);
+    margin: 0.35rem auto;
+  }
+
+  .sentinel-theme #challenge-window .modal-content {
+    max-height: calc(100dvh - 0.7rem);
+  }
+
+  .sentinel-theme #challenge-window .modal-body {
+    max-height: calc(100dvh - 1rem);
+    padding: 1.15rem !important;
+  }
+
+  .sentinel-theme .sentinel-page-hero > .container,
+  .sentinel-theme .sentinel-content-container {
+    width: min(94vw, 1560px);
+  }
+
+  .sentinel-content-container .challenges-row.row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sentinel-content-container .challenges-row.row > [class*="col-"] {
+    width: 100%;
+    max-width: none;
+  }
+
+  .sentinel-footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sentinel-footer-powered {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sentinel-theme .challenge-button,
+  .sentinel-theme #challenge-window .modal-content {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+}
