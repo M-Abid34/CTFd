@@ -1,9 +1,30 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="container">
-    {{ content | safe }}
-  </div>
+  <section class="sentinel-hero">
+    <div class="sentinel-grid-overlay"></div>
+    <div class="sentinel-hero-glow sentinel-glow-red"></div>
+    <div class="sentinel-hero-glow sentinel-glow-blue"></div>
+    <div class="container sentinel-hero-content">
+      <div class="sentinel-eyebrow"><span class="pulse-dot"></span> SYSTEM ONLINE <span class="eyebrow-divider">/</span> CTF COMPETITION</div>
+      <img class="sentinel-hero-emblem" src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME emblem">
+      <div class="sentinel-kicker">SENTINALSPRIME <span>×</span> INFORMATION SECURITY SOCIETY</div>
+      <h1 class="sentinel-hero-title">ENTER THE <span>ARENA</span></h1>
+      <p class="sentinel-hero-subtitle">Think beyond the code. Break the patterns. Capture the flags.</p>
+      <div class="sentinel-hero-actions">
+        <a class="btn sentinel-btn sentinel-btn-primary" href="{{ url_for('challenges.listing') }}"><i class="fas fa-crosshairs me-2"></i> EXPLORE CHALLENGES</a>
+        <a class="btn sentinel-btn sentinel-btn-ghost" href="{{ url_for('scoreboard.listing') }}"><i class="fas fa-chart-line me-2"></i> VIEW SCOREBOARD</a>
+      </div>
+      <div class="sentinel-hero-coordinates"><span>SP // 01</span><span>TACTICAL CYBER OPERATIONS</span><span>EST. 2026</span></div>
+    </div>
+    <div class="sentinel-hero-bottom-line"></div>
+  </section>
+  {% if content %}
+    <section class="container sentinel-page-content">
+      <div class="sentinel-section-label"><span></span> EVENT BRIEFING</div>
+      <div class="sentinel-content-panel">{{ content | safe }}</div>
+    </section>
+  {% endif %}
 {% endblock %}
 
 {% block scripts %}

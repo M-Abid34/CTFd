@@ -40,6 +40,10 @@ export default defineConfig({
               dest: "static/img",
             },
             {
+              src: "./assets/css/**",
+              dest: "static/css",
+            },
+            {
               src: "./assets/sounds/**",
               dest: "static/sounds",
             },

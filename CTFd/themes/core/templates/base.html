@@ -4,12 +4,15 @@
   <title>{{ title or Configs.ctf_name }}</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080609">
+  <meta name="description" content="SENTINALSPRIME × Information Security Society — Capture The Flag">
   <link rel="shortcut icon" href="{{ Configs.ctf_small_icon }}" type="image/x-icon">
 
   {{ meta | safe }}
 
   {% block stylesheets %}
     {{ Assets.css("assets/scss/main.scss") }}
+    <link rel="stylesheet" href="/themes/core/static/css/sentinel.css">
   {% endblock %}
 
   {{ Plugins.styles }}
@@ -39,7 +42,7 @@
 
   {{ Configs.theme_header }}
 </head>
-<body>
+<body class="sentinel-theme">
 {% include "components/navbar.html" %}
 
 <main role="main">
@@ -49,13 +52,12 @@
 
 {% include "components/snackbar.html" %}
 
-<footer class="footer">
+<footer class="footer sentinel-footer">
   <div class="container text-center">
-    <a href="https://ctfd.io" class="text-secondary">
-      <small class="text-muted">
-        {% trans %}Powered by CTFd{% endtrans %}
-      </small>
-    </a>
+    <div class="footer-mark"><span class="footer-line"></span><img src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME emblem"><span class="footer-line"></span></div>
+    <div class="footer-title">SENTINALSPRIME <span>×</span> INFORMATION SECURITY SOCIETY</div>
+    <small class="text-muted">Built for the curious. Driven by the relentless.</small>
+    <div class="footer-powered">{% trans %}Powered by CTFd{% endtrans %}</div>
   </div>
 </footer>
 

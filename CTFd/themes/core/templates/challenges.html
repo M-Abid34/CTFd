@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="jumbotron">
+  <section class="sentinel-page-hero sentinel-page-hero-red">
     <div class="container">
-      <h1>
-        {% trans %}Challenges{% endtrans %}
-      </h1>
+      <div class="sentinel-eyebrow"><span class="pulse-dot"></span> MISSION DATABASE / LIVE</div>
+      <h1>{% trans %}Challenges{% endtrans %}<span class="title-mark">_</span></h1>
+      <p>Choose your target. Solve the challenge. Claim the flag.</p>
+      <div class="sentinel-status-legend"><span class="legend-item legend-unsolved"><i></i> UNSOLVED</span><span class="legend-item legend-solved"><i></i> SOLVED</span></div>
     </div>
-  </div>
+  </section>
 
-  <div class="container">
+  <div class="container sentinel-content-container">
     <div class="row">
       <div class="col-md-12">
         {% include "components/errors.html" %}
@@ -37,7 +38,7 @@
       <div x-show="loaded">
         <template x-for="(category, idx) in getCategories()" :key="idx">
           <div class="pt-5">
-            <div class="category-header mb-3">
+            <div class="category-header sentinel-category-header mb-3">
               <h3 x-text="category"></h3>
             </div>
 
@@ -55,8 +56,9 @@
                     >
 
                       <div class="challenge-inner my-3">
-                        <p x-text="c.name"></p>
-                        <span x-text="c.value"></span>
+                        <div class="challenge-card-top"><span class="challenge-card-index">TARGET // <span x-text="String(c.id).padStart(3, '0')"></span></span><span class="challenge-state" x-text="c.solved_by_me ? 'CAPTURED' : 'ACTIVE'"></span></div>
+                        <p class="challenge-card-name" x-text="c.name"></p>
+                        <div class="challenge-card-bottom"><span class="challenge-card-value"><i class="fas fa-bolt"></i> <span x-text="c.value"></span> PTS</span><span class="challenge-card-open">ACCESS <i class="fas fa-arrow-up-right-from-square"></i></span></div>
                       </div>
                     </button>
                   </div>

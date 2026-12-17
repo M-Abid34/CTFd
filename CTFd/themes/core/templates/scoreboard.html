@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="jumbotron">
+  <section class="sentinel-page-hero sentinel-page-hero-blue">
     <div class="container">
-      <h1>
-        {% trans %}Scoreboard{% endtrans %}
-      </h1>
+      <div class="sentinel-eyebrow"><span class="pulse-dot pulse-blue"></span> GLOBAL RANKING / LIVE INTEL</div>
+      <h1>{% trans %}Scoreboard{% endtrans %}<span class="title-mark blue-mark">_</span></h1>
+      <p>Every flag counts. Every point moves you closer to the top.</p>
     </div>
-  </div>
-  <div class="container">
+  </section>
+  <div class="container sentinel-content-container">
     {% include "components/errors.html" %}
 
     <div id="score-graph" class="align-items-center" :class="{'d-flex': show, 'd-none': !show}" x-data="ScoreboardDetail" x-ref="scoregraph" @bracket-change.window="activeBracket=$event.detail; update();">
@@ -17,7 +17,7 @@
       </div>
     </div>
 
-    <div id="scoreboard" class="row" x-data="ScoreboardList">
+    <div id="scoreboard" class="row sentinel-scoreboard-panel" x-data="ScoreboardList">
       <template x-if="brackets.length && standings.length">
         <div class="col-md-12 py-3">
           <nav class="nav nav-pills nav-fill">
@@ -30,7 +30,7 @@
       </template>
 
       <div class="col-md-12" x-show="standings.length">
-        <table class="table table-striped align-middle">
+        <table class="table table-striped align-middle sentinel-score-table">
           <thead>
           <tr>
             <th style="width: 10px">{% trans %}Place{% endtrans %}</th>

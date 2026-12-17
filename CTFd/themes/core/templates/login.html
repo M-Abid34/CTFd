@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="jumbotron">
+  <div class="jumbotron sentinel-auth-heading">
     <div class="container">
       <h1>
         {% trans %}Login{% endtrans %}
@@ -9,7 +9,7 @@
     </div>
   </div>
 
-  <div class="container">
+  <div class="container sentinel-auth-container">
     <div class="row">
       <div class="col-md-8 col offset-md-2 col-lg-6 offset-lg-3">
         {% include "components/errors.html" %}
@@ -23,7 +23,7 @@
         {% endif %}
 
         {% with form = Forms.auth.LoginForm() %}
-          <form method="post" accept-charset="utf-8">
+          <form class="sentinel-auth-form" method="post" accept-charset="utf-8">
             <div class="mb-3">
               <b>
                 {{ form.name.label(class="form-label") }}
