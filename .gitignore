@@ -87,6 +87,7 @@ CTFd/plugins/*
 !CTFd/plugins/dynamic_challenges/
 !CTFd/plugins/flags/
 !CTFd/plugins/*.py
+!CTFd/plugins/containers/
 
 # non-default themes
 CTFd/themes/*
