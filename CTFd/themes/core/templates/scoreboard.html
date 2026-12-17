@@ -8,56 +8,96 @@
       <p>Every flag counts. Every point moves you closer to the top.</p>
     </div>
   </section>
-  <div class="container sentinel-content-container">
+
+  <div class="container sentinel-content-container sentinel-scoreboard-container">
     {% include "components/errors.html" %}
 
-    <div id="score-graph" class="align-items-center" :class="{'d-flex': show, 'd-none': !show}" x-data="ScoreboardDetail" x-ref="scoregraph" @bracket-change.window="activeBracket=$event.detail; update();">
-      <div class="col-md-12 text-center">
-        <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
-      </div>
-    </div>
-
-    <div id="scoreboard" class="row sentinel-scoreboard-panel" x-data="ScoreboardList">
+    <div id="scoreboard" class="sentinel-scoreboard-panel" x-data="ScoreboardList" x-cloak>
       <template x-if="brackets.length && standings.length">
-        <div class="col-md-12 py-3">
-          <nav class="nav nav-pills nav-fill">
+        <div class="sentinel-bracket-filter">
+          <span class="sentinel-filter-label">DIVISION FILTER</span>
+          <nav class="nav nav-pills" aria-label="Scoreboard divisions">
             <button :class="{'nav-link': true, 'active': !activeBracket}" @click="activeBracket=null">{% trans %}All{% endtrans %}</button>
-            <template x-for="bracket in brackets">
+            <template x-for="bracket in brackets" :key="bracket.id">
               <button :class="{'nav-link': true, 'active': activeBracket == bracket.id}" x-text="bracket.name" @click="activeBracket=bracket.id"></button>
             </template>
           </nav>
         </div>
       </template>
 
-      <div class="col-md-12" x-show="standings.length">
-        <table class="table table-striped align-middle sentinel-score-table">
-          <thead>
-          <tr>
-            <th style="width: 10px">{% trans %}Place{% endtrans %}</th>
-            <th class="text-start ps-3">{{ get_mode_as_word(capitalize=True) }}</th>
-            <th>{% trans %}Score{% endtrans %}</th>
-          </tr>
-          </thead>
+      <template x-if="standings.filter(i => activeBracket ? i.bracket_id == activeBracket : true).length">
+        <section class="sentinel-podium-section" aria-labelledby="sentinel-podium-title">
+          <div class="sentinel-podium-heading">
+            <div class="sentinel-podium-kicker"><span class="pulse-dot pulse-blue"></span> TOP OPERATIVES // VERIFIED RANKINGS</div>
+            <h2 id="sentinel-podium-title">HALL OF CHAMPIONS<span>_</span></h2>
+            <p>The first three positions in the NUST CTF 2027 arena.</p>
+          </div>
 
-          <tbody>
-            <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true)">
-              <tr>
-                <th scope="row" class="text-center" x-text="index + 1"></th>
-                <td class="text-start">
-                  <a :href="standing.account_url" x-text="standing.name"></a>
-                  <template x-if="standing.bracket_name">
-                    <span class="badge bg-secondary ms-2" x-text="standing.bracket_name"></span>
-                  </template>
-                </td>
-                <td x-text="standing.score"></td>
-              </tr>
+          <div class="sentinel-podium-grid">
+            <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id == activeBracket : true).slice(0, 3)" :key="standing.account_url || standing.name">
+              <article class="sentinel-podium-card" :class="'sentinel-podium-card-' + (index + 1)" x-transition.opacity.duration.250ms>
+                <div class="sentinel-podium-aura" aria-hidden="true"></div>
+                <div class="sentinel-podium-orbit" aria-hidden="true"></div>
+                <div class="sentinel-podium-topline">
+                  <span class="sentinel-podium-position" x-text="'RANK / 0' + (index + 1)"></span>
+                  <i :class="index === 0 ? 'fas fa-crown' : 'fas fa-medal'" aria-hidden="true"></i>
+                </div>
+                <div class="sentinel-podium-emblem" :class="'sentinel-podium-emblem-' + (index + 1)" aria-hidden="true">
+                  <i :class="index === 0 ? 'fas fa-trophy' : 'fas fa-medal'"></i>
+                </div>
+                <div class="sentinel-podium-title" x-text="index === 0 ? 'CHAMPION' : (index === 1 ? 'RUNNER-UP' : 'THIRD PLACE')"></div>
+                <h3 class="sentinel-podium-name"><a :href="standing.account_url" x-text="standing.name"></a></h3>
+                <template x-if="standing.bracket_name">
+                  <span class="sentinel-podium-bracket" x-text="standing.bracket_name"></span>
+                </template>
+                <div class="sentinel-podium-score"><strong x-text="standing.score"></strong><span>POINTS</span></div>
+                <div class="sentinel-podium-base" aria-hidden="true"><span></span><span></span><span></span></div>
+              </article>
             </template>
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </section>
+      </template>
 
-      <div class="col-md-12" x-show="! standings.length">
-        <h3 class="text-center text-muted">{% trans %}Scoreboard is empty{% endtrans %}</h3>
+      <section class="sentinel-scoreboard-rest" x-show="standings.filter(i => activeBracket ? i.bracket_id == activeBracket : true).length > 3" x-transition.opacity>
+        <div class="sentinel-rest-heading">
+          <div>
+            <span class="sentinel-rest-kicker">THE PURSUIT / RANKS 04+</span>
+            <h2>THE OPERATIVE ROSTER</h2>
+          </div>
+          <span class="sentinel-live-tag"><i></i> LIVE STANDINGS</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped align-middle sentinel-score-table">
+            <thead>
+              <tr>
+                <th style="width: 92px">{% trans %}Place{% endtrans %}</th>
+                <th class="text-start ps-3">{{ get_mode_as_word(capitalize=True) }}</th>
+                <th>{% trans %}Score{% endtrans %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id == activeBracket : true).slice(3)" :key="standing.account_url || standing.name">
+                <tr>
+                  <th scope="row" class="text-center" x-text="index + 4"></th>
+                  <td class="text-start">
+                    <a :href="standing.account_url" x-text="standing.name"></a>
+                    <template x-if="standing.bracket_name">
+                      <span class="badge bg-secondary ms-2" x-text="standing.bracket_name"></span>
+                    </template>
+                  </td>
+                  <td x-text="standing.score"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="sentinel-scoreboard-empty" x-show="!standings.filter(i => activeBracket ? i.bracket_id == activeBracket : true).length">
+        <i class="fas fa-satellite-dish" aria-hidden="true"></i>
+        <h3>{% trans %}Scoreboard is empty{% endtrans %}</h3>
+        <p>Awaiting the first captured flag.</p>
       </div>
     </div>
   </div>

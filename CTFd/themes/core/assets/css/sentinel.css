@@ -2292,3 +2292,670 @@ body.sentinel-theme::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ========================================================================
+   V6 REFINEMENTS: tighter page rhythm, lighter challenge typography,
+   compact challenge modal, and live-data champion podium.
+   ======================================================================== */
+
+/* Remove the artificial minimum-height that was leaving a large blank band
+   between short page content and the footer. Long pages still grow naturally. */
+.sentinel-theme main {
+  min-height: 0 !important;
+  height: auto;
+}
+
+.sentinel-theme .sentinel-page-hero {
+  padding: clamp(1.9rem, 3.8vw, 3.35rem) 0 1.9rem;
+}
+
+.sentinel-theme .sentinel-page-hero h1 {
+  font-size: clamp(2.55rem, 4.8vw, 4.45rem);
+  margin-top: 0.55rem;
+}
+
+.sentinel-theme .sentinel-page-hero p {
+  font-size: 1.02rem;
+}
+
+.sentinel-theme .sentinel-content-container {
+  padding-top: 0.95rem;
+  padding-bottom: 2rem;
+}
+
+.sentinel-theme .sentinel-content-container [x-show="loaded"] > div.pt-5 {
+  padding-top: 1.15rem !important;
+}
+
+.sentinel-theme .category-header h3 {
+  font-size: 0.84rem;
+  letter-spacing: 0.13em;
+}
+
+.sentinel-theme .challenge-button {
+  min-height: 158px;
+  padding: 1rem 1.12rem;
+}
+
+.sentinel-theme .challenge-button .challenge-inner {
+  min-height: 120px;
+}
+
+.sentinel-theme .challenge-card-name {
+  margin-top: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.sentinel-theme .challenge-card-index,
+.sentinel-theme .challenge-card-open,
+.sentinel-theme .challenge-state {
+  font-size: 0.49rem;
+}
+
+.sentinel-theme .challenge-card-value {
+  font-size: 0.55rem;
+}
+
+/* Restore a more compact challenge window while retaining safe scrolling. */
+.sentinel-theme #challenge-window.modal {
+  padding: 0.5rem;
+}
+
+.sentinel-theme #challenge-window .modal-dialog {
+  display: flex;
+  width: min(92vw, 720px);
+  max-width: 720px;
+  min-height: 0;
+  align-items: center;
+  margin: 1.5rem auto;
+  pointer-events: none;
+}
+
+.sentinel-theme #challenge-window .modal-content {
+  max-height: calc(100dvh - 3rem);
+}
+
+.sentinel-theme #challenge-window .modal-body {
+  max-height: calc(100dvh - 3rem);
+  padding: 1.25rem 1.4rem !important;
+}
+
+.sentinel-theme #challenge-window .challenge-name {
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+}
+
+.sentinel-theme #challenge-window .challenge-value {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+}
+
+.sentinel-theme #challenge-window .challenge-desc {
+  margin-top: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.sentinel-theme #challenge-window .form-control,
+.sentinel-theme #challenge-window .btn {
+  min-height: 42px;
+}
+
+/* Scoreboard: the top three are rendered from CTFd's live standings data. */
+.sentinel-scoreboard-container {
+  padding-top: 1rem;
+}
+
+.sentinel-scoreboard-panel {
+  padding: clamp(1rem, 2.4vw, 2rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(74, 168, 255, 0.08), transparent 46%),
+    linear-gradient(145deg, rgba(13, 20, 31, 0.98), rgba(7, 10, 16, 0.98));
+  border-color: rgba(74, 168, 255, 0.22);
+}
+
+.sentinel-bracket-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sentinel-filter-label,
+.sentinel-podium-kicker,
+.sentinel-rest-kicker {
+  color: #8fbfe9;
+  font-family: var(--sp-font-display);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.sentinel-bracket-filter .nav-pills {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sentinel-bracket-filter .nav-pills .nav-link {
+  padding: 0.48rem 0.85rem;
+  color: #aab9cc;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 3px;
+  font-family: var(--sp-font-display);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  transition: all 0.2s ease;
+}
+
+.sentinel-bracket-filter .nav-pills .nav-link:hover,
+.sentinel-bracket-filter .nav-pills .nav-link.active {
+  color: #f5f9ff;
+  background: rgba(74, 168, 255, 0.13);
+  border-color: rgba(74, 168, 255, 0.48);
+  box-shadow: 0 0 18px rgba(74, 168, 255, 0.1);
+}
+
+.sentinel-podium-section {
+  padding: 0.4rem 0 1.8rem;
+}
+
+.sentinel-podium-heading {
+  margin-bottom: 1.35rem;
+  text-align: center;
+}
+
+.sentinel-podium-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #91caff;
+}
+
+.sentinel-podium-heading h2 {
+  margin: 0.65rem 0 0.35rem;
+  color: #f7f9ff;
+  font-family: var(--sp-font-display);
+  font-size: clamp(1.2rem, 2.8vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 24px rgba(74, 168, 255, 0.18);
+}
+
+.sentinel-podium-heading h2 span {
+  color: var(--sp-blue);
+}
+
+.sentinel-podium-heading p {
+  margin: 0;
+  color: #8693a7;
+  font-size: 0.94rem;
+  letter-spacing: 0.04em;
+}
+
+.sentinel-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(0.7rem, 2vw, 1.45rem);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.4rem 0 0.7rem;
+  perspective: 1100px;
+}
+
+.sentinel-podium-card {
+  --podium-accent: #aebbd0;
+  --podium-glow: rgba(174, 187, 208, 0.2);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.2rem 1rem 1.05rem;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background:
+    linear-gradient(155deg, rgba(24, 30, 42, 0.98), rgba(9, 13, 21, 0.98) 72%),
+    #0c111b;
+  border: 1px solid color-mix(in srgb, var(--podium-accent) 38%, transparent);
+  border-top: 2px solid var(--podium-accent);
+  border-radius: 5px 16px 5px 5px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 28px var(--podium-glow), inset 0 0 30px rgba(255, 255, 255, 0.018);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: sentinel-podium-arrive 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.sentinel-podium-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  content: "";
+  opacity: 0.72;
+  background: radial-gradient(ellipse at 50% 0%, var(--podium-glow), transparent 58%);
+  pointer-events: none;
+}
+
+.sentinel-podium-card::after {
+  position: absolute;
+  z-index: -1;
+  top: -55%;
+  left: -75%;
+  width: 70%;
+  height: 220%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  transform: rotate(24deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.sentinel-podium-card:hover {
+  transform: translateY(-8px) rotateX(2deg);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.46), 0 0 38px var(--podium-glow), inset 0 0 36px rgba(255, 255, 255, 0.03);
+}
+
+.sentinel-podium-card:hover::after {
+  left: 115%;
+}
+
+.sentinel-podium-card-1 {
+  --podium-accent: #ffd66f;
+  --podium-glow: rgba(255, 191, 68, 0.22);
+  order: 2;
+  min-height: 340px;
+  transform: translateY(-16px);
+  animation-delay: 0.08s;
+}
+
+.sentinel-podium-card-1:hover {
+  transform: translateY(-23px) rotateX(2deg);
+}
+
+.sentinel-podium-card-2 {
+  --podium-accent: #c6d5e8;
+  --podium-glow: rgba(148, 184, 225, 0.18);
+  order: 1;
+  animation-delay: 0.18s;
+}
+
+.sentinel-podium-card-3 {
+  --podium-accent: #d99469;
+  --podium-glow: rgba(217, 148, 105, 0.18);
+  order: 3;
+  animation-delay: 0.28s;
+}
+
+.sentinel-podium-aura {
+  position: absolute;
+  top: -4.5rem;
+  left: 50%;
+  width: 12rem;
+  height: 12rem;
+  border: 1px solid color-mix(in srgb, var(--podium-accent) 28%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 24px var(--podium-glow), inset 0 0 24px var(--podium-glow);
+  transform: translateX(-50%);
+  animation: sentinel-podium-orbit 18s linear infinite;
+  pointer-events: none;
+}
+
+.sentinel-podium-orbit {
+  position: absolute;
+  top: 2.65rem;
+  right: -3rem;
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid color-mix(in srgb, var(--podium-accent) 32%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 14px var(--podium-glow);
+  animation: sentinel-podium-orbit 12s linear infinite reverse;
+  pointer-events: none;
+}
+
+.sentinel-podium-topline {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--podium-accent);
+  font-family: var(--sp-font-display);
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.sentinel-podium-topline i {
+  font-size: 1rem;
+  filter: drop-shadow(0 0 8px var(--podium-glow));
+}
+
+.sentinel-podium-emblem {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  margin: 1.15rem 0 0.8rem;
+  color: var(--podium-accent);
+  background: radial-gradient(circle, var(--podium-glow), rgba(8, 11, 18, 0.7) 68%);
+  border: 1px solid color-mix(in srgb, var(--podium-accent) 60%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--podium-glow), inset 0 0 18px var(--podium-glow);
+  font-size: 1.45rem;
+  animation: sentinel-podium-pulse 3s ease-in-out infinite;
+}
+
+.sentinel-podium-card-1 .sentinel-podium-emblem {
+  width: 78px;
+  height: 78px;
+  margin-top: 1.25rem;
+  font-size: 1.7rem;
+}
+
+.sentinel-podium-title {
+  color: var(--podium-accent);
+  font-family: var(--sp-font-display);
+  font-size: 0.57rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.sentinel-podium-name {
+  width: 100%;
+  margin: 0.55rem 0 0;
+  overflow-wrap: anywhere;
+  font-family: var(--sp-font-condensed);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.sentinel-podium-name a {
+  color: #f3f6fc;
+}
+
+.sentinel-podium-name a:hover {
+  color: var(--podium-accent);
+  text-shadow: 0 0 16px var(--podium-glow);
+}
+
+.sentinel-podium-bracket {
+  max-width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.18rem 0.55rem;
+  overflow: hidden;
+  color: #aab7c9;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sentinel-podium-score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--podium-accent);
+}
+
+.sentinel-podium-score strong {
+  font-family: var(--sp-font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 900;
+  text-shadow: 0 0 18px var(--podium-glow);
+}
+
+.sentinel-podium-score span {
+  color: #8e9aab;
+  font-family: var(--sp-font-display);
+  font-size: 0.49rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.sentinel-podium-base {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  gap: 4px;
+  margin-top: 1rem;
+}
+
+.sentinel-podium-base span {
+  flex: 1;
+  background: var(--podium-accent);
+  box-shadow: 0 0 12px var(--podium-glow);
+}
+
+.sentinel-podium-base span:nth-child(2) {
+  opacity: 0.52;
+}
+
+.sentinel-podium-base span:nth-child(3) {
+  opacity: 0.24;
+}
+
+.sentinel-scoreboard-rest {
+  max-width: 1120px;
+  margin: 1.4rem auto 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sentinel-rest-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.sentinel-rest-heading h2 {
+  margin: 0.35rem 0 0;
+  color: #e8f2ff;
+  font-family: var(--sp-font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.sentinel-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #9fadc0;
+  font-family: var(--sp-font-display);
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.sentinel-live-tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #57b4ff;
+  box-shadow: 0 0 10px #57b4ff;
+  animation: nust-led 1.8s ease-in-out infinite;
+}
+
+.sentinel-scoreboard-rest .table-responsive {
+  border: 1px solid rgba(74, 168, 255, 0.14);
+  border-radius: 4px;
+}
+
+.sentinel-scoreboard-rest .sentinel-score-table tbody tr:first-child th {
+  color: #c5d7ec;
+}
+
+.sentinel-scoreboard-empty {
+  padding: 3rem 1rem;
+  color: #9aa8ba;
+  text-align: center;
+}
+
+.sentinel-scoreboard-empty > i {
+  margin-bottom: 1rem;
+  color: #70baff;
+  font-size: 2rem;
+  filter: drop-shadow(0 0 12px rgba(74, 168, 255, 0.4));
+}
+
+.sentinel-scoreboard-empty h3 {
+  color: #edf5ff;
+  font-family: var(--sp-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.sentinel-scoreboard-empty p {
+  margin: 0;
+  color: #8492a5;
+}
+
+@keyframes sentinel-podium-arrive {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; }
+}
+
+@keyframes sentinel-podium-orbit {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes sentinel-podium-pulse {
+  0%, 100% { box-shadow: 0 0 20px var(--podium-glow), inset 0 0 14px var(--podium-glow); }
+  50% { box-shadow: 0 0 34px var(--podium-glow), inset 0 0 22px var(--podium-glow); }
+}
+
+@media (max-width: 767.98px) {
+  .sentinel-theme #challenge-window .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    margin: 0.35rem auto;
+  }
+
+  .sentinel-theme #challenge-window .modal-content,
+  .sentinel-theme #challenge-window .modal-body {
+    max-height: calc(100dvh - 0.7rem);
+  }
+
+  .sentinel-theme #challenge-window .modal-body {
+    padding: 1.05rem !important;
+  }
+
+  .sentinel-podium-grid {
+    gap: 0.55rem;
+  }
+
+  .sentinel-podium-card {
+    min-height: 265px;
+    padding: 0.9rem 0.55rem 0.8rem;
+  }
+
+  .sentinel-podium-card-1 {
+    min-height: 292px;
+    transform: translateY(-10px);
+  }
+
+  .sentinel-podium-card-1:hover {
+    transform: translateY(-14px);
+  }
+
+  .sentinel-podium-emblem {
+    width: 50px;
+    height: 50px;
+    margin-top: 0.85rem;
+    font-size: 1.1rem;
+  }
+
+  .sentinel-podium-card-1 .sentinel-podium-emblem {
+    width: 58px;
+    height: 58px;
+    margin-top: 0.9rem;
+    font-size: 1.3rem;
+  }
+
+  .sentinel-podium-title,
+  .sentinel-podium-topline {
+    font-size: 0.42rem;
+  }
+
+  .sentinel-podium-score {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.05rem;
+  }
+
+  .sentinel-podium-score strong {
+    font-size: clamp(1rem, 4vw, 1.35rem);
+  }
+
+  .sentinel-podium-score span {
+    font-size: 0.4rem;
+  }
+
+  .sentinel-podium-name {
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .sentinel-podium-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    align-items: stretch;
+  }
+
+  .sentinel-podium-card,
+  .sentinel-podium-card-1 {
+    min-height: 235px;
+    transform: none;
+  }
+
+  .sentinel-podium-card-1 { order: 1; }
+  .sentinel-podium-card-2 { order: 2; }
+  .sentinel-podium-card-3 { order: 3; }
+
+  .sentinel-podium-score {
+    flex-direction: row;
+  }
+
+  .sentinel-bracket-filter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sentinel-rest-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sentinel-podium-card,
+  .sentinel-podium-aura,
+  .sentinel-podium-orbit,
+  .sentinel-podium-emblem {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Prevent an uninitialized Alpine scoreboard from flashing empty state. */
+.sentinel-theme [x-cloak] { display: none !important; }
