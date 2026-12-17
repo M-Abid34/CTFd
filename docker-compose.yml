@@ -33,6 +33,7 @@ services:
 
   permissions:
     image: alpine:3.23
+    pull_policy: missing
     user: root
     volumes:
       - ctfd_logs:/var/log/CTFd
