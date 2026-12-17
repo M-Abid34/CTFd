@@ -1,32 +1,107 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="sentinel-hero">
-    <div class="sentinel-grid-overlay"></div>
-    <div class="sentinel-hero-glow sentinel-glow-red"></div>
-    <div class="sentinel-hero-glow sentinel-glow-blue"></div>
-    <div class="container sentinel-hero-content">
-      <div class="sentinel-eyebrow"><span class="pulse-dot"></span> SYSTEM ONLINE <span class="eyebrow-divider">/</span> CTF COMPETITION</div>
-      <img class="sentinel-hero-emblem" src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME emblem">
-      <div class="sentinel-kicker">SENTINALSPRIME <span>×</span> INFORMATION SECURITY SOCIETY</div>
-      <h1 class="sentinel-hero-title">ENTER THE <span>ARENA</span></h1>
-      <p class="sentinel-hero-subtitle">Think beyond the code. Break the patterns. Capture the flags.</p>
-      <div class="sentinel-hero-actions">
-        <a class="btn sentinel-btn sentinel-btn-primary" href="{{ url_for('challenges.listing') }}"><i class="fas fa-crosshairs me-2"></i> EXPLORE CHALLENGES</a>
-        <a class="btn sentinel-btn sentinel-btn-ghost" href="{{ url_for('scoreboard.listing') }}"><i class="fas fa-chart-line me-2"></i> VIEW SCOREBOARD</a>
+<section class="nust-hero" data-nust-hero>
+  <div class="nust-hero-grid" aria-hidden="true"></div>
+  <div class="nust-hero-scan" aria-hidden="true"></div>
+  <div class="nust-ambient nust-ambient-red" aria-hidden="true"></div>
+  <div class="nust-ambient nust-ambient-blue" aria-hidden="true"></div>
+
+  <div class="container nust-hero-shell">
+    <div class="nust-hero-layout">
+      <div class="nust-hero-copy">
+        <div class="nust-status-line">
+          <span class="nust-status-dot"></span>
+          <span>TACTICAL CYBER OPERATIONS</span>
+          <span class="nust-status-divider">//</span>
+          <span class="nust-status-year">2027</span>
+        </div>
+
+        <div class="nust-event-kicker">THE NEXT FRONTIER OF CYBERSECURITY</div>
+        <h1 class="nust-event-title">
+          <span class="nust-title-nust">NUST</span>
+          <span class="nust-title-ctf">CTF</span>
+          <span class="nust-title-year">2027</span>
+        </h1>
+        <p class="nust-event-tagline">THINK SHARPER. BREAK THROUGH. CAPTURE THE FLAG.</p>
+        <p class="nust-event-description">
+          Assemble your skills, challenge the unknown, and prove your place in the arena.
+        </p>
+
+        <div class="nust-hero-actions">
+          <a class="nust-action nust-action-primary" href="{{ url_for('challenges.listing') }}">
+            <span>ENTER THE ARENA</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="nust-action nust-action-secondary" href="{{ url_for('scoreboard.listing') }}">
+            <i class="fas fa-chart-line" aria-hidden="true"></i>
+            <span>VIEW SCOREBOARD</span>
+          </a>
+        </div>
+
+        <div class="nust-hero-footnote">
+          <span class="nust-footline"></span>
+          <span>RECON</span><b>•</b><span>EXPLOIT</span><b>•</b><span>CAPTURE</span>
+        </div>
       </div>
-      <div class="sentinel-hero-coordinates"><span>SP // 01</span><span>TACTICAL CYBER OPERATIONS</span><span>EST. 2026</span></div>
+
+      <div class="nust-hero-visual" aria-label="SENTINALSPRIME event emblem">
+        <div class="nust-visual-orbit nust-orbit-one" aria-hidden="true"></div>
+        <div class="nust-visual-orbit nust-orbit-two" aria-hidden="true"></div>
+        <div class="nust-visual-crosshair nust-crosshair-one" aria-hidden="true"></div>
+        <div class="nust-visual-crosshair nust-crosshair-two" aria-hidden="true"></div>
+        <div class="nust-emblem-frame nust-partner-frame">
+          <div class="nust-emblem-inner nust-partner-inner">
+            <div class="nust-partner-lockup" aria-label="NUST CTF 2027 organizing partners">
+              <div class="nust-partner-unit nust-partner-sentinel">
+                <div class="nust-partner-seal">
+                  <img src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME logo">
+                </div>
+                <span>SENTINALSPRIME</span>
+              </div>
+              <div class="nust-partner-divider" aria-hidden="true">×</div>
+              <div class="nust-partner-unit nust-partner-iss">
+                <div class="nust-partner-seal">
+                  <img src="/themes/core/static/img/information-security-society.webp" alt="Information Security Society logo">
+                </div>
+                <span>INFORMATION SECURITY SOCIETY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nust-visual-label nust-label-top"><span class="nust-label-led"></span> EVENT PARTNERS // CONNECTED</div>
+        <div class="nust-visual-label nust-label-bottom">SIGNAL LOCKED <span>●</span> NUST 2027</div>
+        <div class="nust-visual-index">NUST<span>×</span>2027</div>
+      </div>
     </div>
-    <div class="sentinel-hero-bottom-line"></div>
-  </section>
-  {% if content %}
-    <section class="container sentinel-page-content">
-      <div class="sentinel-section-label"><span></span> EVENT BRIEFING</div>
-      <div class="sentinel-content-panel">{{ content | safe }}</div>
-    </section>
-  {% endif %}
+
+    <div class="nust-hero-bottom">
+      <div class="nust-bottom-index">
+        <span class="nust-bottom-index-mark">N<span>/</span>27</span>
+        <span class="nust-bottom-index-copy">CYBER SECURITY<br>COMPETITION</span>
+      </div>
+
+      <div class="nust-event-credits">
+        <div class="nust-credit-row">
+          <span class="nust-credit-label">HOSTED BY</span>
+          <strong>Military College of Signals</strong>
+        </div>
+        <div class="nust-credit-row">
+          <span class="nust-credit-label">ORGANIZED BY</span>
+          <strong>SENTINALSPRIME <i>×</i> Information Security Society</strong>
+        </div>
+        <div class="nust-credit-row">
+          <span class="nust-credit-label">INFRASTRUCTURE BY</span>
+          <strong class="nust-infra-credit">SENTINALSPRIME</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nust-hero-edge" aria-hidden="true"></div>
+</section>
 {% endblock %}
 
 {% block scripts %}
   {{ Assets.js("assets/js/page.js") }}
+  <script src="/themes/core/static/js/sentinel-home.js?v=nust-ctf-2027-4" defer></script>
 {% endblock %}

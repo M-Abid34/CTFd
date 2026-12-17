@@ -1,8 +1,11 @@
 <nav class="navbar navbar-expand-md navbar-dark fixed-top sentinel-nav">
   <div class="container">
     <a href="{{ url_for('views.static_html', route='/') }}" class="navbar-brand sentinel-brand">
-      <img class="sentinel-brand-mark" src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME">
-      <span class="sentinel-brand-copy"><strong>SENTINALSPRIME</strong><small>× INFORMATION SECURITY SOCIETY</small></span>
+      <span class="sentinel-brand-marks" aria-label="SENTINALSPRIME and Information Security Society">
+        <img class="sentinel-brand-mark sentinel-brand-mark-sp" src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME">
+        <img class="sentinel-brand-mark sentinel-brand-mark-iss" src="/themes/core/static/img/information-security-society.webp" alt="Information Security Society">
+      </span>
+      <span class="sentinel-brand-copy"><strong>NUST CTF <em>2027</em></strong><small>SENTINALSPRIME × INFORMATION SECURITY SOCIETY</small></span>
     </a>
 
     <button

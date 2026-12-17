@@ -44,6 +44,10 @@ export default defineConfig({
               dest: "static/css",
             },
             {
+              src: "./assets/js/sentinel-home.js",
+              dest: "static/js",
+            },
+            {
               src: "./assets/sounds/**",
               dest: "static/sounds",
             },

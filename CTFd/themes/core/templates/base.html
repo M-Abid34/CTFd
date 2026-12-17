@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ get_locale() }}">
 <head>
-  <title>{{ title or Configs.ctf_name }}</title>
+  <title>{% if title %}{{ title }} | {% endif %}NUST CTF 2027</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080609">
-  <meta name="description" content="SENTINALSPRIME × Information Security Society — Capture The Flag">
+  <meta name="theme-color" content="#07080c">
+  <meta name="description" content="NUST CTF 2027 — hosted by Military College of Signals and organized by SENTINALSPRIME × Information Security Society.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="{{ Configs.ctf_small_icon }}" type="image/x-icon">
 
   {{ meta | safe }}
 
   {% block stylesheets %}
     {{ Assets.css("assets/scss/main.scss") }}
-    <link rel="stylesheet" href="/themes/core/static/css/sentinel.css">
+    <link rel="stylesheet" href="/themes/core/static/css/sentinel.css?v=nust-ctf-2027-4">
   {% endblock %}
 
   {{ Plugins.styles }}
@@ -53,11 +56,23 @@
 {% include "components/snackbar.html" %}
 
 <footer class="footer sentinel-footer">
-  <div class="container text-center">
-    <div class="footer-mark"><span class="footer-line"></span><img src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME emblem"><span class="footer-line"></span></div>
-    <div class="footer-title">SENTINALSPRIME <span>×</span> INFORMATION SECURITY SOCIETY</div>
-    <small class="text-muted">Built for the curious. Driven by the relentless.</small>
-    <div class="footer-powered">{% trans %}Powered by CTFd{% endtrans %}</div>
+  <div class="container sentinel-footer-inner">
+    <div class="sentinel-footer-brand">
+      <span class="sentinel-footer-marks" aria-label="Event organizing partners">
+        <img src="/themes/core/static/img/sentinel-emblem.webp" alt="SENTINALSPRIME logo">
+        <img src="/themes/core/static/img/information-security-society.webp" alt="Information Security Society logo">
+      </span>
+      <div>
+        <strong>NUST CTF <span>2027</span></strong>
+        <small>THINK SHARPER. BREAK THROUGH.</small>
+      </div>
+    </div>
+    <div class="sentinel-footer-credits">
+      <span>HOSTED BY <b>Military College of Signals</b></span>
+      <span>ORGANIZED BY <b>SENTINALSPRIME <i>×</i> Information Security Society</b></span>
+      <span>INFRASTRUCTURE BY <b class="sentinel-infra-credit">SENTINALSPRIME</b></span>
+    </div>
+    <div class="sentinel-footer-powered">PLATFORM POWERED BY CTFd</div>
   </div>
 </footer>
 
