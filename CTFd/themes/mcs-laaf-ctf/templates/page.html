@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% set front = request.path.rstrip('/') == (request.script_root or '').rstrip('/') %}
+  {% if front %}
+    <section class="nust-hero">
+      <div class="nust-hero-grid" aria-hidden="true"></div>
+      <div class="nust-hero-scan" aria-hidden="true"></div>
+      <div class="nust-ambient nust-ambient-red" aria-hidden="true"></div>
+      <div class="nust-ambient nust-ambient-blue" aria-hidden="true"></div>
+      <div class="sp-wrap nust-hero-shell">
+        <div class="nust-hero-layout">
+          <div class="nust-hero-copy">
+            <div class="nust-status-line">
+              <span class="nust-status-dot"></span>
+              <span>NUST MCS CYBER OPERATIONS</span>
+              <span class="nust-status-divider">//</span>
+              <span class="nust-status-year">LIVE</span>
+            </div>
+            <div class="nust-event-kicker">THE NEXT GENERATION OF CYBER OPERATORS</div>
+            <h1 class="nust-event-title">
+              <span class="nust-title-nust">NUST</span>
+              <span class="nust-title-ctf">MCS</span>
+              <span class="nust-title-year">CTF</span>
+            </h1>
+            <p class="nust-event-tagline">THINK. EXPLOIT. DEFEND. CAPTURE.</p>
+            <p class="nust-event-description">Step into a competitive cybersecurity arena where technical knowledge meets practical challenges. Explore vulnerabilities, solve complex problems, and sharpen your skills through hands-on CTF challenges.</p>
+            <p class="nust-event-description nust-event-last">Presented by NUST MCS. Hosted and powered by SentinalsPrime.</p>
+            <div class="nust-hero-actions">
+              <a class="nust-action nust-action-primary" href="{{ url_for('challenges.listing') }}">
+                <svg class="nust-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                  <path d="M12 2.4v3.1M12 18.5v3.1M2.4 12h3.1M18.5 12h3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                </svg>
+                <span>Enter the Arena</span>
+              </a>
+              <a class="nust-action nust-action-secondary" href="{{ url_for('scoreboard.listing') }}">
+                <svg class="nust-action-icon" viewBox="0 0 512 512" aria-hidden="true">
+                  <path fill="currentColor" d="M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64V448c0 17.7 14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L240 221.3l57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z"></path>
+                </svg>
+                <span>View Scoreboard</span>
+              </a>
+            </div>
+            <div class="nust-hero-footnote">
+              <span class="nust-footline"></span>
+              <span>ANALYZE</span>
+              <b>·</b>
+              <span>EXPLOIT</span>
+              <b>·</b>
+              <span>DEFEND</span>
+              <b>·</b>
+              <span>CAPTURE</span>
+            </div>
+          </div>
+          <div class="nust-hero-visual" aria-label="NUST and MCS">
+            <div class="nust-visual-orbit nust-orbit-one" aria-hidden="true"></div>
+            <div class="nust-visual-orbit nust-orbit-two" aria-hidden="true"></div>
+            <div class="nust-visual-crosshair nust-crosshair-one" aria-hidden="true"></div>
+            <div class="nust-visual-label nust-label-top">
+              <span class="nust-label-led"></span>
+              Presented by // NUST MCS
+            </div>
+            <div class="nust-emblem-frame nust-partner-frame">
+              <div class="nust-emblem-inner nust-partner-inner">
+                <div class="nust-partner-lockup">
+                  <div class="nust-partner-unit nust-partner-sentinel">
+                    <div class="nust-partner-seal">
+                      <img src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/nust.png') }}" alt="NUST" width="512" height="512">
+                    </div>
+                    <span>NUST</span>
+                  </div>
+                  <div class="nust-partner-unit nust-partner-iss">
+                    <div class="nust-partner-seal">
+                      <img src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/mcs.png') }}" alt="MCS" width="512" height="512">
+                    </div>
+                    <span>MCS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="nust-visual-label nust-label-bottom">
+              Signal locked <span>●</span> NUST MCS
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nust-hero-edge" aria-hidden="true"></div>
+    </section>
+  {% endif %}
+  {% if content and not front %}
+    <div class="container nust-page">
+      {{ content | safe }}
+    </div>
+  {% endif %}
+{% endblock %}

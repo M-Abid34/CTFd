@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="nust-sheet">
+    <header class="nust-sheet-head">
+      <p>Arena feed</p>
+      <h1>{% trans %}Notifications{% endtrans %}</h1>
+    </header>
+
+    {% if not notifications %}
+      <p class="nust-empty">{% trans %}There are no notifications yet{% endtrans %}</p>
+    {% endif %}
+
+    {% for notification in notifications %}
+      <article class="nust-note" data-id="{{ notification.id }}">
+        <h2>{{ notification.title }}</h2>
+        <div>{{ notification.html | safe }}</div>
+        <time data-time="{{ notification.date | isoformat }}"></time>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    function markUnreadNotes() {
+      var counter = window.CTFd && CTFd.events && CTFd.events.counter;
+      if (!counter || !window.Alpine) return;
+      var read = counter.read.getAll().map(String);
+      document.querySelectorAll(".nust-note[data-id]").forEach(function (note) {
+        if (read.indexOf(note.dataset.id) === -1) note.classList.add("is-unread");
+        note.addEventListener("click", function () {
+          if (!note.classList.contains("is-unread")) return;
+          counter.read.add(Number(note.dataset.id));
+          note.classList.remove("is-unread");
+          Alpine.store("unread_count", document.querySelectorAll(".nust-note.is-unread").length);
+        });
+      });
+      Alpine.store("unread_count", document.querySelectorAll(".nust-note.is-unread").length);
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.Alpine) markUnreadNotes();
+      else document.addEventListener("alpine:initialized", markUnreadNotes, { once: true });
+    });
+  </script>
+{% endblock %}

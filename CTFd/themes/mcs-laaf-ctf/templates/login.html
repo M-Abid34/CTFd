@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container nust-auth">
+    <div class="nust-card">
+      <h1>{% trans %}Login{% endtrans %}</h1>
+      <p class="nust-auth-lead">Sign in to enter the arena.</p>
+      {% include "components/errors.html" %}
+
+      {% if integrations.mlc() %}
+        <a class="nust-btn nust-btn-line" href="{{ url_for('auth.oauth_login') }}">Login with Major League Cyber</a>
+      {% endif %}
+
+      {% with form = Forms.auth.LoginForm() %}
+        <form method="post" accept-charset="utf-8">
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.name.id }}">User Name or Email</label>
+            {{ form.name(class="form-control", value=name, autocomplete="username") }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.password.id }}">{{ form.password.label.text }}</label>
+            {{ form.password(class="form-control", value=password, autocomplete="current-password") }}
+          </div>
+          <div class="nust-auth-submit">
+            {{ form.submit(class="nust-action nust-action-primary") }}
+          </div>
+          {{ form.nonce() }}
+        </form>
+      {% endwith %}
+    </div>
+  </div>
+{% endblock %}

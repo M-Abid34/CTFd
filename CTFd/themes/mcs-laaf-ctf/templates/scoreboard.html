@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="nust-sheet">
+    <header class="nust-sheet-head">
+      <p>Live standings</p>
+      <h1>{% trans %}Scoreboard{% endtrans %}</h1>
+    </header>
+
+    {% include "components/errors.html" %}
+
+    <div class="nust-limit">
+      <label for="nust-limit">Teams shown</label>
+      <select id="nust-limit" class="form-select">
+        <option value="10">10</option>
+        <option value="15" selected>15</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+        <option value="0">All</option>
+      </select>
+    </div>
+    <div id="nust-team-picks" class="nust-picks" hidden></div>
+
+    <div id="scoreboard" class="nust-standings" x-data="ScoreboardList">
+      <div class="nust-podium" x-show="standings.length" x-cloak>
+        <div class="nust-podium-slots">
+          <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).slice(0, 3)" :key="standing.account_id">
+            <div class="nust-podium-slot" :class="'is-' + (index + 1)">
+              <img class="dp" :src="'/teams/' + standing.account_id + '/dp'" alt="" @error="$el.remove()">
+              <div class="nust-badge">
+                <img class="badge" x-show="index === 0" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-1.webp') }}" alt="">
+                <img class="badge" x-show="index === 1" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-2.webp') }}" alt="">
+                <img class="badge" x-show="index === 2" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-3.webp') }}" alt="">
+                <strong x-text="standing.name"></strong>
+                <em x-text="standing.score"></em>
+              </div>
+              <span class="nust-podium-blood" x-show="standing.first_bloods && standing.first_bloods.total > 0" :title="standing.first_bloods.summary">
+                <span>??</span><b x-text="standing.first_bloods.total"></b>
+              </span>
+            </div>
+          </template>
+        </div>
+      </div>
+      <template x-if="brackets.length && standings.length">
+        <div class="nust-brackets">
+          <button :class="{'is-on': !activeBracket}" @click="activeBracket=null">{% trans %}All{% endtrans %}</button>
+          <template x-for="bracket in brackets">
+            <button :class="{'is-on': activeBracket == bracket.id}" x-text="bracket.name" @click="activeBracket=bracket.id"></button>
+          </template>
+        </div>
+      </template>
+
+      <div class="nust-standings-head" x-show="standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).length > 3">
+        <span>{% trans %}Place{% endtrans %}</span>
+        <span>{{ get_mode_as_word(capitalize=True) }}</span>
+        <span>Affiliation</span>
+        <span>Country</span>
+        <span>{% trans %}Score{% endtrans %}</span>
+      </div>
+
+      <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).slice(3)">
+        <article class="nust-standing">
+          <b x-text="index + 4"></b>
+          <span>
+            <span x-text="standing.name"></span>
+            <template x-if="standing.bracket_name">
+              <i x-text="standing.bracket_name"></i>
+            </template>
+          </span>
+          <span class="nust-col-aff" x-text="($store.nust.teams[standing.account_id] && $store.nust.teams[standing.account_id].affiliation) || '—'"></span>
+          <span class="nust-col-country" x-text="($store.nust.teams[standing.account_id] && $store.nust.teams[standing.account_id].country) || '—'"></span>
+          <strong class="nust-score">
+            <span x-text="standing.score"></span>
+            <small class="nust-blood" x-show="standing.first_bloods && standing.first_bloods.total > 0" :title="standing.first_bloods.summary">
+              <span>??</span><span x-text="standing.first_bloods.total"></span>
+            </small>
+          </strong>
+        </article>
+      </template>
+
+      <p class="nust-empty" x-show="!standings.length">{% trans %}Scoreboard is empty{% endtrans %}</p>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/scoreboard.js") }}
+{% endblock %}

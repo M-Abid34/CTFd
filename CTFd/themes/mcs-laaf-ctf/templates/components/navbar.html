@@ -1,0 +1,72 @@
+{% set path = request.path %}
+<header class="sentinel-nav">
+  <div class="sentinel-nav-frame">
+    <div class="sentinel-nav-inner">
+      <a href="{{ url_for('views.static_html', route='/') }}" class="sentinel-brand">
+        <img class="sentinel-brand-mark sentinel-brand-mark-sp" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/sentinalsprime-logo.png') }}" alt="SentinalsPrime">
+        <span class="sentinel-brand-copy">
+          <strong>NUST MCS <em>CTF</em></strong>
+          <small>Hosted by SentinalsPrime</small>
+        </span>
+      </a>
+      <nav class="sentinel-nav-links" aria-label="Primary">
+        {% if authed() and is_admin() %}
+          <a class="nav-link {{ 'is-on' if path.startswith('/users') else '' }}" href="{{ url_for('users.listing') }}">{% trans %}Users{% endtrans %}</a>
+          <a class="nav-link {{ 'is-on' if path.startswith('/teams') else '' }}" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
+          <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
+          <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
+        {% else %}
+          {% if Configs.account_visibility != 'admins' and Configs.score_visibility != 'admins' %}
+            <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
+          {% endif %}
+          <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
+        {% endif %}
+        {% for page in Plugins.user_menu_pages %}
+          <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
+        {% endfor %}
+        {% if authed() and is_admin() %}
+          <a class="nav-link" href="{{ url_for('admin.view') }}">{% trans %}Admin{% endtrans %}</a>
+        {% endif %}
+      </nav>
+      <div class="sentinel-nav-auth">
+        {% if authed() %}
+          <a class="nav-link nust-bell {{ 'is-on' if path.startswith('/notifications') else '' }}" href="{{ url_for('views.notifications') }}" aria-label="{% trans %}Notifications{% endtrans %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 4.2 1.3 5.6 1.3 5.6H4.9s1.3-1.4 1.3-5.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+              <path d="M10 18.2a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+            <span class="nust-unread" x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" x-cloak></span>
+          </a>
+          {% if is_admin() %}
+            <details class="nust-account">
+              <summary class="sentinel-user" aria-label="{% trans %}Profile{% endtrans %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                  <path d="M5.5 19.2c1.4-3 3.6-4.4 6.5-4.4s5.1 1.4 6.5 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+                </svg>
+              </summary>
+              <div class="sentinel-pop">
+                <a href="{{ url_for('users.private') }}">{% trans %}Profile{% endtrans %}</a>
+                {% if Configs.user_mode == 'teams' %}
+                  <a href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
+                {% endif %}
+                <a href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a>
+                <a href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a>
+              </div>
+            </details>
+          {% else %}
+            {% if Configs.user_mode == 'teams' %}
+              <a class="nav-link {{ 'is-on' if path == '/team' else '' }}" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
+            {% endif %}
+            <a class="nav-link" href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a>
+          {% endif %}
+        {% else %}
+          {% if registration_visible() %}
+            <a class="nav-link" href="{{ url_for('auth.register') }}">{% trans %}Register{% endtrans %}</a>
+          {% endif %}
+          <a class="nav-link is-login {{ 'is-on' if path.startswith('/login') else '' }}" href="{{ url_for('auth.login') }}">{% trans %}Login{% endtrans %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>

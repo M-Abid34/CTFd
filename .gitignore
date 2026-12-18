@@ -89,9 +89,11 @@ CTFd/plugins/*
 !CTFd/plugins/*.py
 !CTFd/plugins/containers/
 !CTFd/plugins/global_first_blood/
+!CTFd/plugins/team_dp/
 
 # non-default themes
 CTFd/themes/*
+!CTFd/themes/mcs-laaf-ctf/
 !CTFd/themes/admin/
 !CTFd/themes/core/
 !CTFd/themes/core-deprecated/

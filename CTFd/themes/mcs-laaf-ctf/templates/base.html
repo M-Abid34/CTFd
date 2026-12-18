@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% if title and title != Configs.ctf_name %}{{ title }} — {% endif %}NUST MCS CTF</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/sentinalsprime-logo.png') }}" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  {{ meta | safe }}
+
+  {% block stylesheets %}
+    {{ Assets.css("assets/scss/main.scss") }}
+    <link rel="stylesheet" href="{{ url_for('views.themes', theme=Configs.ctf_theme, path='css/nust.css') }}">
+  {% endblock %}
+
+  {{ Plugins.styles }}
+
+  <script type="text/javascript">
+      window.init = {
+          'urlRoot': "{{ request.script_root }}",
+          'csrfNonce': "{{ Session.nonce }}",
+          'userMode': "{{ Configs.user_mode }}",
+          'userId': {{ Session.id }},
+          'userName': {{ User.name | tojson }},
+          'userEmail': {{ User.email | tojson }},
+          'userVerified': {{ User.verified | tojson }},
+          'teamId': {{ Team.id | tojson }},
+          'teamName': {{ Team.name | tojson }},
+          'start': {{ Configs.start | tojson }},
+          'end': {{ Configs.end | tojson }},
+          'themeSettings': {{ Configs.theme_settings | tojson }},
+          'eventSounds': [
+            "/themes/core/static/sounds/notification.webm",
+            "/themes/core/static/sounds/notification.mp3",
+          ],
+      }
+  </script>
+
+  {{ Configs.theme_header }}
+</head>
+<body class="sentinel-theme" data-path="{{ request.path }}">
+{% include "components/navbar.html" %}
+
+<main class="nx-main" role="main">
+  {% block content %}
+  {% endblock %}
+  {% if request.path == '/team' and Team.id and User.id == Team.captain_id %}
+    <section class="nust-sheet nust-dp">
+      <h2>Team logo</h2>
+      <p>Only the captain can change the picture in the scoreboard circle.</p>
+      <img src="/teams/{{ Team.id }}/dp" alt="" onerror="this.style.display='none'">
+      <form id="nust-dp-form">
+        <input type="file" name="dp" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" required>
+        <button class="nust-search-btn" type="submit">Save logo</button>
+        <p class="nust-dp-note" role="status"></p>
+      </form>
+    </section>
+    <script>
+      function shrinkLogo(file) {
+        return createImageBitmap(file).then(function (image) {
+          var max = 512;
+          var scale = Math.min(1, max / Math.max(image.width, image.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+          return new Promise(function (resolve) {
+            canvas.toBlob(function (blob) { resolve(blob); }, "image/jpeg", 0.86);
+          });
+        });
+      }
+      document.getElementById("nust-dp-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var note = event.target.querySelector(".nust-dp-note");
+        var file = event.target.dp.files[0];
+        if (!file || file.size > 2 * 1024 * 1024) {
+          note.textContent = "Use a PNG, JPG, WebP, or SVG under 2 MB.";
+          return;
+        }
+        var svg = file.type === "image/svg+xml" || /\.svg$/i.test(file.name);
+        var blob = file;
+        if (!svg) {
+          try {
+            var shrunk = await shrinkLogo(file);
+            if (shrunk && shrunk.size) blob = shrunk;
+          } catch (error) {}
+        }
+        var body = new FormData();
+        body.append("nonce", window.init.csrfNonce);
+        body.append("dp", blob, blob === file ? file.name : "logo.jpg");
+        var response = await fetch("/teams/me/dp", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "CSRF-Token": window.init.csrfNonce },
+          body: body,
+        });
+        note.textContent = response.ok ? "Logo saved." : (response.status === 403 ? "Refresh the page, then save the logo again." : "Use a PNG, JPG, WebP, or SVG under 2 MB.");
+        if (response.ok) setTimeout(function () { location.reload(); }, 400);
+      });
+    </script>
+  {% endif %}
+</main>
+
+{% include "components/snackbar.html" %}
+
+<footer class="sentinel-footer">
+  <p class="sentinel-footer-powered">Powered by SentinalsPrime</p>
+  <p class="sentinel-footer-legal">NUST MCS Information Security © 2027</p>
+</footer>
+
+{% include "components/notifications.html" %}
+
+<script>
+  (function () {
+    function unlink(node) {
+      node.querySelectorAll("a[href]").forEach(function (link) {
+        var path = link.pathname || "";
+        if (!/^\/users\/\d+/.test(path) && !/^\/teams\/\d+/.test(path)) return;
+        var text = document.createElement("span");
+        text.innerHTML = link.innerHTML;
+        link.replaceWith(text);
+      });
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      unlink(document);
+      var main = document.querySelector("main");
+      if (!main) return;
+      new MutationObserver(function () { unlink(main); }).observe(main, { childList: true, subtree: true });
+    });
+  })();
+</script>
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}
+
+{{ Plugins.scripts }}
+
+<script src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='js/nust.js') }}"></script>
+
+{{ Configs.theme_footer }}
+</body>
+</html>

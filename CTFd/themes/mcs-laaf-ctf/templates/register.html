@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container nust-auth">
+    <div class="nust-card">
+      <h1>{% trans %}Register{% endtrans %}</h1>
+      <p class="nust-auth-lead">Create an account to join the arena.</p>
+      {% include "components/errors.html" %}
+
+      {% if integrations.mlc() %}
+        <a class="nust-action nust-action-secondary" href="{{ url_for('auth.oauth_login') }}">Login with Major League Cyber</a>
+      {% endif %}
+
+      {% with form = Forms.auth.RegistrationForm() %}
+        {% from "macros/forms.html" import render_extra_fields %}
+        <form method="post" accept-charset="utf-8" role="form">
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.name.id }}">{{ form.name.label.text }}</label>
+            {{ form.name(class="form-control", value=name, autocomplete="username") }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.email.id }}">{{ form.email.label.text }}</label>
+            {{ form.email(class="form-control", value=email, autocomplete="email") }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.password.id }}">{{ form.password.label.text }}</label>
+            {{ form.password(class="form-control", value=password, autocomplete="new-password") }}
+          </div>
+          {{ form.nonce() }}
+          {{ render_extra_fields(form.extra) }}
+          <div class="nust-auth-submit">
+            {{ form.submit(class="nust-action nust-action-secondary") }}
+          </div>
+        </form>
+      {% endwith %}
+    </div>
+  </div>
+{% endblock %}
