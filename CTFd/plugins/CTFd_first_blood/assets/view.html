@@ -1,0 +1,14 @@
+{% extends "challenge.html" %}
+
+{% block description %}
+    {{ challenge.html }}
+    {% if challenge.first_blood_bonus %}
+    <ul class="first-blood-bonus-list">
+    {% for points in challenge.first_blood_bonus %}
+        {% if points is not none %}
+        <li>Bonus for {{ (loop.index0 + 1)|ordinalize }} solve: <b>{{ points }}</b></li>
+        {% endif %}
+    {% endfor %}
+    </ul>
+    {% endif %}
+{% endblock %}
