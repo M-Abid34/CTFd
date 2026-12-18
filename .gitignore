@@ -90,6 +90,7 @@ CTFd/plugins/*
 !CTFd/plugins/containers/
 !CTFd/plugins/global_first_blood/
 !CTFd/plugins/team_dp/
+!CTFd/plugins/geo_challenges/
 
 # non-default themes
 CTFd/themes/*
