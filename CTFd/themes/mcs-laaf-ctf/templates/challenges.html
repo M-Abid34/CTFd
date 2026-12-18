@@ -48,15 +48,7 @@
                     <span class="nust-challenge-state" x-text="c.solved_by_me ? 'CAPTURED' : 'ACTIVE'"></span>
                   </span>
                   <span class="nust-challenge-name" x-text="c.name"></span>
-                  <span class="nust-card-bloods" x-show="c.first_bloods && c.first_bloods.length">
-                    <template x-for="fb in (c.first_bloods || [])" :key="fb.place">
-                      <span class="nust-blood-chip" :class="'is-place-' + fb.place" :title="fb.label + ' blood - ' + fb.name">
-                        <span class="nust-blood-medal" x-text="fb.medal"></span>
-                        <span class="nust-blood-name" x-text="fb.name"></span>
-                      </span>
-                    </template>
-                  </span>
-                  <span class="nust-challenge-bottom">
+<span class="nust-challenge-bottom">
                     <span class="nust-challenge-pts"><i class="fas fa-bolt"></i> <span x-text="c.value"></span> PTS</span>
                     <span class="nust-challenge-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></span>
                   </span>

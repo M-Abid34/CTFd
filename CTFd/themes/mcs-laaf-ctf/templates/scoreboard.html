@@ -34,9 +34,6 @@
                 <strong x-text="standing.name"></strong>
                 <em x-text="standing.score"></em>
               </div>
-              <span class="nust-podium-blood" x-show="standing.first_bloods && standing.first_bloods.total > 0" :title="standing.first_bloods.summary">
-                <span>??</span><b x-text="standing.first_bloods.total"></b>
-              </span>
             </div>
           </template>
         </div>
@@ -69,12 +66,7 @@
           </span>
           <span class="nust-col-aff" x-text="($store.nust.teams[standing.account_id] && $store.nust.teams[standing.account_id].affiliation) || '—'"></span>
           <span class="nust-col-country" x-text="($store.nust.teams[standing.account_id] && $store.nust.teams[standing.account_id].country) || '—'"></span>
-          <strong class="nust-score">
-            <span x-text="standing.score"></span>
-            <small class="nust-blood" x-show="standing.first_bloods && standing.first_bloods.total > 0" :title="standing.first_bloods.summary">
-              <span>??</span><span x-text="standing.first_bloods.total"></span>
-            </small>
-          </strong>
+          <strong x-text="standing.score"></strong>
         </article>
       </template>
 

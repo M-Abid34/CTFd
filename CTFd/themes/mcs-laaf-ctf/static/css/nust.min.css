@@ -1395,7 +1395,6 @@ body.sentinel-theme::after {
   }
 }
 
-
 /* App overrides */
 
 .sentinel-nav {
@@ -2540,7 +2539,6 @@ body.sentinel-theme {
   width: 1.2rem;
   height: 1.2rem;
 }
-
 
 /* Beat the core theme stylesheet on CTFd pages. */
 body.sentinel-theme {
@@ -3779,47 +3777,6 @@ body.sentinel-theme #language {
   vertical-align: middle;
 }
 
-/* Global first blood integration */
-.nust-podium-blood {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.65rem;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.18rem 0.5rem;
-  border: 1px solid rgba(242, 45, 61, 0.55);
-  border-radius: 999px;
-  background: rgba(7, 9, 15, 0.86);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.03em;
-}
-.nust-podium-blood b { color: #ffd166; font-weight: 800; }
-#scoreboard .nust-standing > strong.nust-score {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0.12rem;
-}
-#scoreboard .nust-standing > strong.nust-score > span { line-height: 1.1; }
-#scoreboard .nust-standing > strong.nust-score .nust-blood {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  color: #f22d3d;
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-#scoreboard .nust-standing > strong.nust-score .nust-blood span:last-child { color: #ffd166; }
-
 /* NUST challenges board */
 .nust-challenge-legend {
   display: flex;
@@ -3949,48 +3906,6 @@ body.sentinel-theme #language {
   line-height: 1.2;
   letter-spacing: 0.01em;
   word-break: break-word;
-}
-.nust-card-bloods {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-top: 0.05rem;
-}
-.nust-blood-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.22rem;
-  max-width: 100%;
-  padding: 0.1rem 0.42rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  background: rgba(7, 9, 15, 0.45);
-  color: #dce6f5;
-  font-size: 0.65rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-.nust-blood-chip .nust-blood-name {
-  max-width: 92px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.nust-blood-chip.is-place-1 {
-  border-color: rgba(249, 173, 14, 0.75);
-  color: #ffd166;
-}
-.nust-blood-chip.is-place-2 {
-  border-color: rgba(192, 199, 209, 0.65);
-  color: #e2e8f0;
-}
-.nust-blood-chip.is-place-3 {
-  border-color: rgba(223, 126, 8, 0.75);
-  color: #f4a261;
-}
-.nust-blood-medal {
-  font-size: 0.72rem;
-  line-height: 1;
 }
 .nust-challenge-bottom {
   display: flex;
