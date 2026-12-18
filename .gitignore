@@ -88,7 +88,7 @@ CTFd/plugins/*
 !CTFd/plugins/flags/
 !CTFd/plugins/*.py
 !CTFd/plugins/containers/
-!CTFd/plugins/CTFd_first_blood/
+!CTFd/plugins/global_first_blood/
 
 # non-default themes
 CTFd/themes/*

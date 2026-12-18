@@ -53,6 +53,7 @@ EDITABLE_FIELDS = {
     'flag_mode', 'flag_prefix', 'flag_suffix', 'random_flag_length',
     'container_initial', 'container_minimum', 'container_decay', 'decay_function',
     'pids_limit',
+    'first_blood_bonus_1', 'first_blood_bonus_2', 'first_blood_bonus_3',
 }
 
 #: Fields whose values must land on a differently named column.
@@ -70,7 +71,7 @@ UI_ONLY_FIELDS = {'scoring_type', 'flag_pattern', 'current_value'}
 INT_FIELDS = {
     'internal_port', 'timeout_minutes', 'max_renewals', 'random_flag_length',
     'pids_limit', 'max_attempts', 'container_initial', 'container_minimum',
-    'container_decay', 'value',
+    'container_decay', 'value', 'first_blood_bonus_1', 'first_blood_bonus_2', 'first_blood_bonus_3',
 }
 FLOAT_FIELDS = {'cpu_limit'}
 

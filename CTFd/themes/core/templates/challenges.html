@@ -58,6 +58,14 @@
                       <div class="challenge-inner my-3">
                         <div class="challenge-card-top"><span class="challenge-card-index">TARGET // <span x-text="String(c.id).padStart(3, '0')"></span></span><span class="challenge-state" x-text="c.solved_by_me ? 'CAPTURED' : 'ACTIVE'"></span></div>
                         <p class="challenge-card-name" x-text="c.name"></p>
+                        <div class="gfb-card-bloods" x-show="c.first_bloods && c.first_bloods.length">
+                          <template x-for="fb in (c.first_bloods || [])" :key="fb.place">
+                            <span class="gfb-card-chip" :class="'gfb-place-' + fb.place" :title="fb.label + ' blood - ' + fb.name">
+                              <span class="gfb-card-medal" x-text="fb.medal"></span>
+                              <span class="gfb-card-name" x-text="fb.name"></span>
+                            </span>
+                          </template>
+                        </div>
                         <div class="challenge-card-bottom"><span class="challenge-card-value"><i class="fas fa-bolt"></i> <span x-text="c.value"></span> PTS</span><span class="challenge-card-open">ACCESS <i class="fas fa-arrow-up-right-from-square"></i></span></div>
                       </div>
                     </button>

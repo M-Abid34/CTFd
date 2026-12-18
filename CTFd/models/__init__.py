@@ -128,6 +128,10 @@ class Challenges(db.Model):
     function = db.Column(db.String(32), default="static")
     scheduled_at = db.Column(db.DateTime, nullable=True)
 
+    first_blood_bonus_1 = db.Column(db.Integer, nullable=True, default=0)
+    first_blood_bonus_2 = db.Column(db.Integer, nullable=True, default=0)
+    first_blood_bonus_3 = db.Column(db.Integer, nullable=True, default=0)
+
     requirements = db.Column(db.JSON)
 
     modules = db.relationship(

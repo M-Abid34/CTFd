@@ -51,6 +51,10 @@
                   <span class="sentinel-podium-bracket" x-text="standing.bracket_name"></span>
                 </template>
                 <div class="sentinel-podium-score"><strong x-text="standing.score"></strong><span>POINTS</span></div>
+                <div class="gfb-blood-badge" x-show="standing.first_bloods && standing.first_bloods.total > 0">
+                  <span><span class="gfb-drop">🩸</span> <span x-text="standing.first_bloods.total + (standing.first_bloods.total === 1 ? ' BLOOD' : ' BLOODS')"></span></span>
+                  <span class="gfb-blood-breakdown" x-show="standing.first_bloods.summary" x-text="standing.first_bloods.summary"></span>
+                </div>
                 <div class="sentinel-podium-base" aria-hidden="true"><span></span><span></span><span></span></div>
               </article>
             </template>
@@ -73,6 +77,7 @@
               <tr>
                 <th style="width: 92px">{% trans %}Place{% endtrans %}</th>
                 <th class="text-start ps-3">{{ get_mode_as_word(capitalize=True) }}</th>
+                <th>{% trans %}Bloods{% endtrans %}</th>
                 <th>{% trans %}Score{% endtrans %}</th>
               </tr>
             </thead>
@@ -84,6 +89,17 @@
                     <a :href="standing.account_url" x-text="standing.name"></a>
                     <template x-if="standing.bracket_name">
                       <span class="badge bg-secondary ms-2" x-text="standing.bracket_name"></span>
+                    </template>
+                  </td>
+                  <td>
+                    <template x-if="standing.first_bloods && standing.first_bloods.total > 0">
+                      <span class="gfb-table-blood" :title="standing.first_bloods.summary">
+                        <span>🩸</span><strong x-text="standing.first_bloods.total"></strong>
+                        <small x-show="standing.first_bloods.summary" x-text="standing.first_bloods.summary"></small>
+                      </span>
+                    </template>
+                    <template x-if="!standing.first_bloods || !standing.first_bloods.total">
+                      <span class="gfb-table-empty">—</span>
                     </template>
                   </td>
                   <td x-text="standing.score"></td>

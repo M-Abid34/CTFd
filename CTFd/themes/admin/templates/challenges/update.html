@@ -70,6 +70,31 @@
 	</div>
 	{% endblock %}
 
+	{% block first_blood %}
+	<div class="form-group">
+		<label>
+			First Blood Bonus Points<br>
+			<small class="form-text text-muted">
+				Extra points for the first three solvers. Leave 0 for no bonus.
+			</small>
+		</label>
+		<div class="row">
+			<div class="col">
+				<label for="first_blood_bonus_1"><small>1st blood</small></label>
+				<input type="number" class="form-control" id="first_blood_bonus_1" name="first_blood_bonus_1" min="0" value="{{ challenge.first_blood_bonus_1 or 0 }}">
+			</div>
+			<div class="col">
+				<label for="first_blood_bonus_2"><small>2nd blood</small></label>
+				<input type="number" class="form-control" id="first_blood_bonus_2" name="first_blood_bonus_2" min="0" value="{{ challenge.first_blood_bonus_2 or 0 }}">
+			</div>
+			<div class="col">
+				<label for="first_blood_bonus_3"><small>3rd blood</small></label>
+				<input type="number" class="form-control" id="first_blood_bonus_3" name="first_blood_bonus_3" min="0" value="{{ challenge.first_blood_bonus_3 or 0 }}">
+			</div>
+		</div>
+	</div>
+	{% endblock %}
+
 	{% block position %}
 	<div class="form-group">
 		<label for="position">

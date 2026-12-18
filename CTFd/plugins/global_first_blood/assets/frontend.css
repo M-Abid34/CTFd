@@ -1,0 +1,92 @@
+/* Global First Blood plugin styles */
+.gfb-card-bloods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.gfb-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6edf7;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gfb-card-chip .gfb-card-name {
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gfb-card-chip.gfb-place-1 {
+  border-color: #f9ad0e;
+  color: #ffd166;
+}
+
+.gfb-card-chip.gfb-place-2 {
+  border-color: #c0c7d1;
+  color: #e2e8f0;
+}
+
+.gfb-card-chip.gfb-place-3 {
+  border-color: #df7e08;
+  color: #f4a261;
+}
+
+.gfb-card-medal {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.gfb-blood-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 8px;
+  color: #e6edf7;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.gfb-blood-badge .gfb-drop {
+  margin-right: 2px;
+}
+
+.gfb-blood-breakdown {
+  color: #9fb0c8;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gfb-table-blood {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.gfb-table-blood strong {
+  color: #ffd166;
+}
+
+.gfb-table-blood small {
+  color: #9fb0c8;
+  font-size: 10px;
+}
+
+.gfb-table-empty {
+  color: #7b8ca4;
+}

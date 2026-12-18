@@ -47,7 +47,7 @@ def update_check(force=False):
                 "python_version_raw": sys.hexversion,
                 "python_version": python_version(),
                 "db_driver": db.engine.dialect.name,
-                "challenge_count": Challenges.query.count(),
+                "challenge_count": Challenges.query.with_entities(Challenges.id).count(),
                 "user_mode": get_config("user_mode"),
                 "user_count": Users.query.count(),
                 "team_count": Teams.query.count(),
