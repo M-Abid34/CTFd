@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="nust-sheet nust-challenges-sheet">
+    <header class="nust-sheet-head">
+      <p>Mission database / live</p>
+      <h1>{% trans %}Challenges{% endtrans %}</h1>
+      <div class="nust-challenge-legend">
+        <span class="nust-legend-chip">ACTIVE</span>
+        <span class="nust-legend-chip is-solved">CAPTURED</span>
+      </div>
+    </header>
+
+    {% include "components/errors.html" %}
+
+    <div
+      x-data="ChallengeBoard"
+      @load-challenges.window="loadChallenges()"
+      @load-challenge.window="loadChallenge($event.detail)"
+    >
+      <div
+        x-ref="challengeWindow" id="challenge-window" class="modal fade" tabindex="-1" role="dialog" x-data=""
+        x-html="$store.challenge.data.view"
+      ></div>
+
+      <div x-show="!loaded" class="nust-challenges-loading">
+        <i class="fas fa-circle-notch fa-spin fa-2x fa-fw"></i>
+      </div>
+
+      <div x-show="loaded">
+        <template x-for="(category, idx) in getCategories()" :key="idx">
+          <section class="nust-challenge-category">
+            <div class="nust-category-head">
+              <h2 x-text="category"></h2>
+              <span x-text="getChallenges(category).length + ' target' + (getChallenges(category).length === 1 ? '' : 's')"></span>
+            </div>
+            <div class="nust-challenge-grid">
+              <template x-for="c in getChallenges(category)" :key="c.id">
+                <button
+                  type="button"
+                  class="nust-challenge-card"
+                  :class="[c.solved_by_me ? 'is-solved' : '', ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`)]"
+                  :value="c.id"
+                  @click="loadChallenge(c.id)"
+                >
+                  <span class="nust-challenge-top">
+                    <span class="nust-challenge-id">TARGET // <span x-text="String(c.id).padStart(3, '0')"></span></span>
+                    <span class="nust-challenge-state" x-text="c.solved_by_me ? 'CAPTURED' : 'ACTIVE'"></span>
+                  </span>
+                  <span class="nust-challenge-name" x-text="c.name"></span>
+                  <span class="nust-card-bloods" x-show="c.first_bloods && c.first_bloods.length">
+                    <template x-for="fb in (c.first_bloods || [])" :key="fb.place">
+                      <span class="nust-blood-chip" :class="'is-place-' + fb.place" :title="fb.label + ' blood - ' + fb.name">
+                        <span class="nust-blood-medal" x-text="fb.medal"></span>
+                        <span class="nust-blood-name" x-text="fb.name"></span>
+                      </span>
+                    </template>
+                  </span>
+                  <span class="nust-challenge-bottom">
+                    <span class="nust-challenge-pts"><i class="fas fa-bolt"></i> <span x-text="c.value"></span> PTS</span>
+                    <span class="nust-challenge-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></span>
+                  </span>
+                </button>
+              </template>
+            </div>
+          </section>
+        </template>
+        <p class="nust-empty" x-show="!challenges.length">No challenges to show</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/challenges.js") }}
+{% endblock %}

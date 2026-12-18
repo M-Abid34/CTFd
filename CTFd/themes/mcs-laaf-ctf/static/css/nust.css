@@ -3819,3 +3819,251 @@ body.sentinel-theme #language {
   white-space: nowrap;
 }
 #scoreboard .nust-standing > strong.nust-score .nust-blood span:last-child { color: #ffd166; }
+
+/* NUST challenges board */
+.nust-challenge-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+.nust-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid rgba(142, 200, 255, 0.35);
+  border-radius: 999px;
+  color: #b7bec8;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nust-legend-chip::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #8ec8ff;
+  content: "";
+}
+.nust-legend-chip.is-solved {
+  border-color: rgba(242, 45, 61, 0.55);
+  color: #ff8f99;
+}
+.nust-legend-chip.is-solved::before { background: #f22d3d; }
+.nust-challenges-loading {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+  color: #f22d3d;
+}
+.nust-challenge-category { margin-top: 2rem; }
+.nust-category-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nust-category-head h2 {
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: 1.1rem !important;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nust-category-head span {
+  color: #8d98aa;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nust-challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1rem;
+}
+.nust-challenge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 172px;
+  padding: 1rem 1rem 0.9rem;
+  border: 1px solid rgba(120, 164, 204, 0.45) !important;
+  border-radius: 3px !important;
+  background: linear-gradient(125deg, rgba(24, 40, 61, 0.9) 0%, rgba(16, 24, 32, 0.96) 52%, rgba(9, 14, 21, 0.98) 100%) !important;
+  color: #e7edf6 !important;
+  text-align: left !important;
+  cursor: pointer;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.nust-challenge-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(242, 45, 61, 0.75) !important;
+  background: linear-gradient(125deg, rgba(33, 50, 74, 0.95) 0%, rgba(18, 27, 37, 0.98) 52%, rgba(10, 15, 22, 1) 100%) !important;
+}
+.nust-challenge-card.is-solved {
+  border-color: rgba(242, 45, 61, 0.8) !important;
+  background: linear-gradient(125deg, rgba(82, 20, 28, 0.9) 0%, rgba(37, 13, 19, 0.96) 55%, rgba(15, 8, 12, 0.98) 100%) !important;
+}
+.nust-challenge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #9fb2c9;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.nust-challenge-state {
+  padding: 0.16rem 0.48rem;
+  border: 1px solid rgba(142, 200, 255, 0.4);
+  border-radius: 999px;
+  color: #8ec8ff;
+  font-size: 0.58rem;
+  white-space: nowrap;
+}
+.nust-challenge-card.is-solved .nust-challenge-state {
+  border-color: rgba(242, 45, 61, 0.7);
+  color: #ff8f99;
+}
+.nust-challenge-name {
+  margin-top: 0.05rem;
+  color: #fff;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+.nust-card-bloods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.05rem;
+}
+.nust-blood-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  max-width: 100%;
+  padding: 0.1rem 0.42rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(7, 9, 15, 0.45);
+  color: #dce6f5;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.nust-blood-chip .nust-blood-name {
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nust-blood-chip.is-place-1 {
+  border-color: rgba(249, 173, 14, 0.75);
+  color: #ffd166;
+}
+.nust-blood-chip.is-place-2 {
+  border-color: rgba(192, 199, 209, 0.65);
+  color: #e2e8f0;
+}
+.nust-blood-chip.is-place-3 {
+  border-color: rgba(223, 126, 8, 0.75);
+  color: #f4a261;
+}
+.nust-blood-medal {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+.nust-challenge-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cfe0f4;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.nust-challenge-pts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fff;
+  white-space: nowrap;
+}
+.nust-challenge-pts i {
+  color: #f22d3d;
+  font-size: 0.72rem;
+}
+.nust-challenge-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #8ec8ff;
+  font-size: 0.6rem;
+  white-space: nowrap;
+}
+.nust-challenge-card:hover .nust-challenge-open { color: #fff; }
+.nust-challenge-card.is-solved .nust-challenge-open { color: #ff8f99; }
+@media (max-width: 575px) {
+  .nust-challenge-grid { grid-template-columns: 1fr; }
+  .nust-category-head { flex-direction: column; gap: 0.25rem; }
+}
+
+/* Core challenge modal polish for the NUST theme */
+body.sentinel-theme .sentinel-modal-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+body.sentinel-theme .sentinel-modal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #ff8f99;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.sentinel-theme .sentinel-modal-topline .nav-tabs {
+  margin-left: auto;
+  border: 0;
+  gap: 0.3rem;
+}
+body.sentinel-theme .challenge-name {
+  margin-top: 0.7rem !important;
+  color: #fff !important;
+  font-weight: 800;
+}
+body.sentinel-theme .challenge-value {
+  color: #ffd166 !important;
+  font-weight: 800;
+}
+body.sentinel-theme .challenge-desc { color: #dbe5f3; }
+body.sentinel-theme .challenge-connection-info code { color: #8ec8ff; }
+body.sentinel-theme .challenge-attribution { color: #93a0b3 !important; }
