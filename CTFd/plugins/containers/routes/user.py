@@ -2,6 +2,7 @@
 User-facing Routes - Container operations for players
 """
 import logging
+import threading
 
 from flask import Blueprint, jsonify, request
 
@@ -22,6 +23,20 @@ from ..models.instance import ContainerInstance
 logger = logging.getLogger(__name__)
 
 user_bp = Blueprint('containers_user', __name__, url_prefix='/api/v1/containers')
+
+# Serialize container creation per account so concurrent/duplicate requests
+# cannot create two active instances (or exceed the concurrent limit).
+_account_locks = {}
+_account_locks_guard = threading.Lock()
+
+
+def _get_account_lock(account_id):
+    with _account_locks_guard:
+        lock = _account_locks.get(account_id)
+        if lock is None:
+            lock = threading.Lock()
+            _account_locks[account_id] = lock
+        return lock
 
 # Injected by the plugin's load()
 container_service = None
@@ -116,30 +131,33 @@ def request_container():
         if challenge.state != 'visible':
             return jsonify({'error': 'Challenge is not available'}), 403
 
-        existing = container_service.get_active_instance(challenge_id, account_id)
-        if existing and (not existing.is_expired() or existing.status in ('pending', 'provisioning')):
-            return jsonify(dict(_serialize_instance(existing, challenge), status='existing',
-                                instance_status=existing.status))
+        with _get_account_lock(account_id):
+            # Re-check under the per-account lock so two overlapping requests
+            # (double click, stale modal, retry) cannot create duplicates.
+            existing = container_service.get_active_instance(challenge_id, account_id)
+            if existing and (not existing.is_expired() or existing.status in ('pending', 'provisioning')):
+                return jsonify(dict(_serialize_instance(existing, challenge), status='existing',
+                                    instance_status=existing.status))
 
-        max_containers = int(ContainerConfig.get('container_max_concurrent_count', 3) or 3)
-        running_count = ContainerInstance.query.filter_by(
-            account_id=account_id
-        ).filter(
-            ContainerInstance.status.in_(['running', 'provisioning', 'pending'])
-        ).count()
+            max_containers = int(ContainerConfig.get('container_max_concurrent_count', 3) or 3)
+            running_count = ContainerInstance.query.filter_by(
+                account_id=account_id
+            ).filter(
+                ContainerInstance.status.in_(['running', 'provisioning', 'pending'])
+            ).count()
 
-        if running_count >= max_containers:
-            return jsonify({
-                'error': f'You have reached the maximum number of concurrent containers ({max_containers})'
-            }), 403
+            if running_count >= max_containers:
+                return jsonify({
+                    'error': f'You have reached the maximum number of concurrent containers ({max_containers})'
+                }), 403
 
-        instance = container_service.create_instance(
-            challenge_id=challenge_id,
-            account_id=account_id,
-            user_id=user.id,
-        )
+            instance = container_service.create_instance(
+                challenge_id=challenge_id,
+                account_id=account_id,
+                user_id=user.id,
+            )
 
-        return jsonify(dict(_serialize_instance(instance, challenge), status='created'))
+            return jsonify(dict(_serialize_instance(instance, challenge), status='created'))
 
     except ValueError as e:
         return jsonify({'error': str(e)}), 400
